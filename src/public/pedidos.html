@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Pedidos - FastComputer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/pedidos.css">
+    <script src="./js/pedidos.js"></script>
+</head>
+<body>
+    <div class="pedidos-container">
+        <!-- Header -->
+        <header class="pedidos-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <h2>FastComputer</h2>
+                </div>
+                <nav class="main-nav">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        Inicio
+                    </a>
+                    <a href="tienda.html" class="nav-link">
+                        <i class="fas fa-shopping-bag"></i>
+                        Tienda
+                    </a>
+                    <a href="pedidos.html" class="nav-link active">
+                        <i class="fas fa-box"></i>
+                        Mis Pedidos
+                    </a>
+                    <a href="perfil.html" class="nav-link">
+                        <i class="fas fa-user"></i>
+                        Perfil
+                    </a>
+                </nav>
+                <!--AUTENTICACION DE USUARIO-->
+                <div class="user-menu">
+                    <div class="user-info" id="userInfo">
+                        <div class="user-avatar" id="userAvatar">
+                            <i class="fas fa-user" id="avatarIcon"></i>
+                        </div>
+                        <div class="user-details">
+                            <h3 id="userName"></h3>
+                            <p id="userStatus"></p>
+                        </div>
+                    </div>
+                    <button class="logout-btn" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Cerrar Sesión
+                    </button>
+                </div>
+                <!---------------------------------->
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="pedidos-main">
+            <div class="page-header">
+                <h1><i class="fas fa-box"></i> Mis Pedidos</h1>
+                <p>Revisa el estado y detalles de todos tus pedidos</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters-section">
+                <div class="filter-group">
+                    <label>
+                        <i class="fas fa-filter"></i>
+                        Filtrar por estado:
+                    </label>
+                    <select id="estadoFilter">
+                        <option value="todos">Todos</option>
+                        <option value="Procesando">Procesando</option>
+                        <option value="En Preparación">En Preparación</option>
+                        <option value="En Camino">En Camino</option>
+                        <option value="Entregado">Entregado</option>
+                        <option value="Cancelado">Cancelado</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>
+                        <i class="fas fa-calendar"></i>
+                        Ordenar por:
+                    </label>
+                    <select id="ordenFilter">
+                        <option value="recientes">Más Recientes</option>
+                        <option value="antiguos">Más Antiguos</option>
+                        <option value="mayor-precio">Mayor Precio</option>
+                        <option value="menor-precio">Menor Precio</option>
+                    </select>
+                </div>
+
+                <div class="stats-quick">
+                    <div class="stat-badge">
+                        <i class="fas fa-box"></i>
+                        <span>Total: <strong id="totalPedidos">0</strong></span>
+                    </div>
+                    <div class="stat-badge">
+                        <i class="fas fa-clock"></i>
+                        <span>Procesando: <strong id="procesandoPedidos">0</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pedidos List -->
+            <div class="pedidos-list" id="pedidosList">
+                <div class="loading-state">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Cargando pedidos...</p>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <i class="fas fa-box-open"></i>
+                <h3>No tienes pedidos aún</h3>
+                <p>Cuando realices una compra, aparecerá aquí</p>
+                <a href="tienda.html" class="btn-primary">
+                    <i class="fas fa-shopping-bag"></i>
+                    Ir a la Tienda
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de Detalles 
+    <div class="modal-overlay" id="detallesModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-receipt"></i> Detalles del Pedido</h3>
+                <button class="modal-close" onclick="cerrarModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                Se carga dinámicamente 
+            </div>
+        </div>
+    </div>
+    -->
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+</body>
+</html>

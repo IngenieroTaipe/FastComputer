@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil</title>
+    <link rel="stylesheet" href="./css/perfil.css">
+    <script type="module" src="./js/perfil.js" defer></script>
+</head>
+<body>
+    <div class="profile-container">
+        <!-- Header con navegación -->
+        <header class="profile-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <a href="index.html" style="text-decoration: none; color: white"><h2>FAST COMPUTER</h2></a>
+                </div>
+                <!--AUTENTICACION DE USUARIO-->
+                <div class="user-menu">
+                    <div class="user-info" id="userInfo">
+                        <div class="user-avatar" id="userAvatar">
+                            <i class="fas fa-user" id="avatarIcon"></i>
+                        </div>
+                        <div class="user-details">
+                            <h3 id="userName"></h3>
+                            <p id="userStatus"></p>
+                        </div>
+                    </div>
+                    <button class="logout-btn" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Cerrar Sesión
+                    </button>
+                </div>
+                <!---------------------------------->
+            </div>
+        </header>
+
+        <!-- Contenido principal -->
+        <main class="profile-main">
+            <div class="profile-content">
+                <!-- Sidebar con opciones -->
+                <aside class="profile-sidebar">
+                    <nav class="profile-nav">
+                        <a href="#" class="nav-item active" data-tab="general">
+                            <i class="fas fa-user"></i>
+                            <span>Información General</span>
+                        </a>
+                        <a href="#" class="nav-item" data-tab="security">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Seguridad</span>
+                        </a>
+                        <a href="#" class="nav-item" data-tab="activity">
+                            <i class="fas fa-history"></i>
+                            <span>Actividad</span>
+                        </a>
+                    </nav>
+                </aside>
+
+                <!-- Panel principal -->
+                <section class="profile-panel">
+                    <!-- Tab: Información General -->
+                    <div class="tab-content active" id="general">
+                        <div class="panel-header">
+                            <h2>Información General</h2>
+                            <p>Actualiza tu información personal</p>
+                        </div>
+
+                        <form id="profileForm" class="profile-form">
+                            <div class="form-section">
+                                <h3>Datos Personales</h3>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="nombre">
+                                            <i class="fas fa-user"></i>
+                                            Nombre
+                                        </label>
+                                        <input type="text" id="nombre" name="nombre">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="apellido">
+                                            <i class="fas fa-user"></i>
+                                            Apellido
+                                        </label>
+                                        <input type="text" id="apellido" name="apellido">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="email">
+                                        <i class="fas fa-envelope"></i>
+                                        Correo Electrónico
+                                    </label>
+                                    <input type="email" id="email" name="email" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="telefono">
+                                        <i class="fas fa-phone"></i>
+                                        Teléfono
+                                    </label>
+                                    <input type="tel" id="telefono" name="telefono" required>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3>Información de Cuenta</h3>
+                                
+                                <div class="form-group">
+                                    <label for="username">
+                                        <i class="fas fa-at"></i>
+                                        Nombre de Usuario
+                                    </label>
+                                    <input type="text" id="username" name="username" readonly>
+                                    <small class="form-help">El nombre de usuario no se puede cambiar</small>
+                                </div>
+
+                                <div class="account-stats">
+                                    <div class="stat-item">
+                                        <i class="fas fa-calendar-alt"></i>
+                                        <div>
+                                            <span class="stat-label">Miembro desde</span>
+                                            <span class="stat-value" id="fechaCreacion">-</span>
+                                        </div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <i class="fas fa-edit"></i>
+                                        <div>
+                                            <span class="stat-label">Última actualización</span>
+                                            <span class="stat-value" id="fechaActualizacion">-</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                                    <i class="fas fa-undo"></i>
+                                    Restaurar
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i>
+                                    Guardar Cambios
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Tab: Seguridad -->
+                    <div class="tab-content" id="security">
+                        <div class="panel-header">
+                            <h2>Seguridad</h2>
+                            <p>Gestiona la seguridad de tu cuenta</p>
+                        </div>
+
+                        <div class="security-section">
+                            <h3>Cambiar Contraseña</h3>
+                            
+                            <form id="passwordForm" class="password-form">
+                                <div class="form-group">
+                                    <label for="currentPassword">
+                                        <i class="fas fa-lock"></i>
+                                        Contraseña Actual
+                                    </label>
+                                    <div class="password-container">
+                                        <input type="password" id="currentPassword" name="currentPassword" required>
+                                        <button type="button" class="toggle-password" data-target="currentPassword">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="newPassword">
+                                        <i class="fas fa-key"></i>
+                                        Nueva Contraseña
+                                    </label>
+                                    <div class="password-container">
+                                        <input type="password" id="newPassword" name="newPassword" required>
+                                        <button type="button" class="toggle-password" data-target="newPassword">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    <div class="password-strength">
+                                        <div class="strength-bar">
+                                            <div class="strength-fill" id="passwordStrengthFill"></div>
+                                        </div>
+                                        <span id="passwordStrengthText">Ingresa una contraseña</span>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="confirmNewPassword">
+                                        <i class="fas fa-key"></i>
+                                        Confirmar Nueva Contraseña
+                                    </label>
+                                    <div class="password-container">
+                                        <input type="password" id="confirmNewPassword" name="confirmNewPassword" required>
+                                        <button type="button" class="toggle-password" data-target="confirmNewPassword">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    <div class="password-match" id="passwordMatchIndicator"></div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-warning">
+                                        <i class="fas fa-shield-alt"></i>
+                                        Cambiar Contraseña
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Actividad -->
+                    <div class="tab-content" id="activity">
+                        <div class="panel-header">
+                            <h2>Actividad Reciente</h2>
+                            <p>Historial de cambios en tu cuenta</p>
+                        </div>
+
+                        <div class="activity-section">
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-sign-in-alt"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <h4>Último inicio de sesión</h4>
+                                    <p>Hoy a las 10:30 AM</p>
+                                </div>
+                                <div class="activity-time">
+                                    <span>Hace 2 horas</span>
+                                </div>
+                            </div>
+
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-edit"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <h4>Perfil actualizado</h4>
+                                    <p>Se actualizó información de contacto</p>
+                                </div>
+                                <div class="activity-time">
+                                    <span>Hace 3 días</span>
+                                </div>
+                            </div>
+
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <h4>Cuenta creada</h4>
+                                    <p>Te registraste en el sistema</p>
+                                </div>
+                                <div class="activity-time">
+                                    <span id="accountCreatedTime">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Mensajes -->
+    <div id="message" class="message-overlay">
+        <div class="message-content">
+            <div class="message-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="message-text">
+                <h3 id="messageTitle">Éxito</h3>
+                <p id="messageBody">Operación completada</p>
+            </div>
+            <button class="message-close" onclick="hideMessage()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+</body>
+</html>

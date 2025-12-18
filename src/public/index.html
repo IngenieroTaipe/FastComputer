@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastComputer</title>
+    <script type="module" src="./js/index.js" defer></script>
+    <link rel="stylesheet" href="./css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+</head>
+<body>
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!---HEADER-->
+    <header class="header">
+        <div class="logo">
+            <i class="fas fa-chart-line"></i>
+            <h1>FastComputer</h1>
+        </div>
+
+        <!--AUTENTICACION DE USUARIO-->
+        <div class="user-menu">
+            <div class="user-info" id="userInfo">
+                <div class="user-avatar" id="userAvatar">
+                    <i class="fas fa-user" id="avatarIcon"></i>
+                </div>
+                <div class="user-details">
+                    <h3 id="userName"></h3>
+                    <p id="userStatus"></p>
+                </div>
+            </div>
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                Cerrar Sesión
+            </button>
+        </div>
+        <!---------------------------------->
+    </header>
+
+    <main class="main-content">
+        <section class="welcome-section">
+            <h2 id="welcomeTitle">¡Bienvenido de vuelta!</h2>
+            <p>Explora nuestro catálogo de computadoras y encuentra la perfecta para ti</p>
+            <div style="margin-top: 1rem;">
+                <span style="color: rgba(255, 255, 255, 0.6); font-size: 0.9rem;" id="lastLogin">
+                    Último acceso: <span id="loginTime"></span>
+                </span>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-desktop stat-icon"></i>
+                <div class="stat-number">150+</div>
+                <div class="stat-label">Computadoras Disponibles</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-users stat-icon"></i>
+                <div class="stat-number">5000+</div>
+                <div class="stat-label">Clientes Satisfechos</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-star stat-icon"></i>
+                <div class="stat-number">4.9</div>
+                <div class="stat-label">Calificación Promedio</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-shipping-fast stat-icon"></i>
+                <div class="stat-number">24h</div>
+                <div class="stat-label">Envío Express</div>
+            </div>
+        </section>
+
+        <section class="quick-actions">
+            <h3>Acciones Rápidas</h3>
+            <div class="actions-grid">
+                <a href="catalogo.html" class="action-btn" id="browseCatalog">
+                    <i class="fas fa-laptop"></i>
+                    Ver Catálogo
+                </a>
+                <a href="pedidos.html" class="action-btn" id="viewOrders">
+                    <i class="fas fa-shopping-cart"></i>
+                    Mis Pedidos
+                </a>
+                <a href="#" class="action-btn" id="customerSupport">
+                    <i class="fas fa-headset"></i>
+                    Soporte
+                </a>
+                <a href="#" class="action-btn" id="viewProfile">
+                    <i class="fas fa-user-cog"></i>
+                    Mi Perfil
+                </a>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

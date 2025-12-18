@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro</title>
+    <link rel="stylesheet" href="./css/registroStyle.css">
+    <script src="./js/registroScript.js" defer></script>
+    
+</head>
+<body>
+<div class="login-container">
+    <!-- Panel izquierdo con información -->
+    <div class="info-panel">
+        <div class="logo">
+            <i class="fas fa-chart-line">FAST</i>
+                    <a href="index.html" style="text-decoration: none; color: white"><h2>COMPUTER</h2></a>
+        </div>
+        <div class="info-content">
+            <h3>Unete a la comunidad de fast computer</h3>
+            <p>Crea tu cuenta y accede a diversos equipos</p>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-rocket">SEGURIDAD</i>
+                    <span>hola</span>
+                </div>
+            </div>
+        </div>
+        <div class="decorative-circles">
+            <div class="circle circle-1"></div>
+            <div class="circle circle-2"></div>
+            <div class="circle circle-3"></div>
+        </div>
+    </div>
+
+    <!-- Panel derecho con formulario -->
+    <div class="form-panel">
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Crear Cuenta</h2>
+                <p>Completa los siguientes datos para registrarte</p>
+            </div>
+
+            <form id="registerForm" class="login-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">
+                            <i class="fas fa-user"></i>
+                            Nombre
+                        </label>
+                        <input type="text" id="firstName" name="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">
+                            <i class="fas fa-user"></i>
+                            Apellido
+                        </label>
+                        <input type="text" id="lastName" name="lastName" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">
+                        <i class="fas fa-envelope"></i>
+                        Correo Electrónico
+                    </label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="telefono">
+                        <i class="fas fa-envelope"></i>
+                        Numero Celular
+                    </label>
+                    <input type="telefono" id="telefono" name="telefono" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="username">
+                        <i class="fas fa-at"></i>
+                        Nombre de Usuario
+                    </label>
+                    <input type="text" id="username" name="username" required>
+                    <div class="username-status" id="usernameStatus"></div>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i>
+                        Contraseña
+                    </label>
+                    <div class="password-container">
+                        <input type="password" id="password" name="password" required>
+                        <button type="button" class="toggle-password" id="togglePassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="password-strength">
+                        <div class="strength-bar">
+                            <div class="strength-fill" id="strengthFill"></div>
+                        </div>
+                        <span id="strengthText">Ingresa una contraseña</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">
+                        <i class="fas fa-lock"></i>
+                        Confirmar Contraseña
+                    </label>
+                    <div class="password-container">
+                        <input type="password" id="confirmPassword" name="confirmPassword" required>
+                        <button type="button" class="toggle-password" id="toggleConfirmPassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="password-match" id="passwordMatch"></div>
+                </div>
+
+                <!-- <div class="terms-container">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="acceptTerms" required>
+                        <span class="checkmark"></span>
+                        <div class="terms-text">
+                            Acepto los <a href="#" onclick="openTerms()">Términos y Condiciones</a> 
+                            y la <a href="#" onclick="openPrivacy()">Política de Privacidad</a>
+                        </div>
+                    </label>
+                </div> 
+                
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="newsletter">
+                        <span class="checkmark"></span>
+                        Recibir actualizaciones por email
+                    </label>
+                </div> -->
+
+                <!-- BOTÓN CON ID CORRECTO -->
+                <button type="submit" class="login-btn">
+                    <span>Crear Cuenta</span>
+                    <i class="fas fa-user-plus"></i>
+                </button>
+            </form>
+
+            <div id="message" class="message"></div>
+
+            <div class="form-footer">
+                <p>¿Ya tienes cuenta? <a href="login.html" id="loginLink">Iniciar sesión</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

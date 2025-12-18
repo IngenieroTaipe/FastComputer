@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda - FAST COMPUTER</title>
+    <link rel="stylesheet" href="./css/tienda.css">
+    <script type="module" src="./js/tienda.js" defer></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <div class="tienda-container">
+        <!-- Header -->
+        <header class="tienda-header">
+            <div class="header-content">
+                <div class="logo" onclick="window.location.href='index.html'">
+                    <i class="fas fa-chart-line"></i>
+                    <h1 style="text-decoration: none; color: white">FAST COMPUTER</h1>
+                </div>
+                <nav class="main-nav">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        Inicio
+                    </a>
+                    <a href="tienda.html" class="nav-link">
+                        <i class="fas fa-shopping-bag"></i>
+                        Tienda
+                    </a>
+                    <a href="pedidos.html" class="nav-link active">
+                        <i class="fas fa-box"></i>
+                        Mis Pedidos
+                    </a>
+                </nav>
+                
+                <div class="header-actions">
+                    <button class="header-btn" onclick="mostrarDeseos()">
+                        <i class="fas fa-heart"></i>
+                        <span class="badge" id="deseosCount">0</span>
+                    </button>
+                    <button class="header-btn" onclick="mostrarCarrito()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge" id="carritoCount">0</span>
+                    </button>
+                    <!--AUTENTICACION DE USUARIO-->
+                    <div class="user-menu">
+                        <div class="user-info" id="userInfo">
+                            <div class="user-avatar" id="userAvatar">
+                                <i class="fas fa-user" id="avatarIcon"></i>
+                            </div>
+                            <div class="user-details">
+                                <h3 style="color: white" id="userName"></h3>
+                                <p id="userStatus"></p>
+                            </div>
+                        </div>
+                        <button class="logout-btn" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Cerrar Sesión
+                        </button>
+                    </div>
+            <!---------------------------------->
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="tienda-main">
+            <div class="page-header">
+                <h1><i class="fas fa-shopping-bag"></i> TIENDA</h1>
+                <p>Visualiza el catalogo de productos que tenemos para ti</p>
+            </div>
+            <!-- Filters -->
+            <section class="filters-section">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar productos...">
+                </div>
+
+                <div class="filter-group">
+                    <label><i class="fas fa-tags"></i> Categoría:</label>
+                    <select id="categoriaFilter">
+                        <option value="todos">Todas</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label><i class="fas fa-sort"></i> Ordenar:</label>
+                    <select id="ordenarFilter">
+                        <option value="reciente">Más recientes</option>
+                        <option value="precio_asc">Menor precio</option>
+                        <option value="precio_desc">Mayor precio</option>
+                        <option value="nombre">Nombre A-Z</option>
+                    </select>
+                </div>
+
+                <button class="btn-filtrar" onclick="aplicarFiltros()">
+                    <i class="fas fa-filter"></i> Filtrar
+                </button>
+            </section>
+
+            <!-- Products Grid -->
+            <section class="productos-section">
+                <div class="productos-header">
+                    <h2>Productos Disponibles</h2>
+                    <span id="productosCount">Cargando...</span>
+                </div>
+
+                <div class="productos-grid" id="productosGrid">
+                    <div class="loading">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Cargando productos...</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Carrito -->
+    <div class="modal" id="modalCarrito">
+        <div class="modal-content modal-carrito">
+            <div class="modal-header">
+                <h3><i class="fas fa-shopping-cart"></i> Mi Carrito de Compras</h3>
+                <button class="modal-close" onclick="cerrarCarrito()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="carrito-body" id="carritoBody">
+                <div class="carrito-vacio">
+                    <i class="fas fa-shopping-cart"></i>
+                    <p>Tu carrito está vacío</p>
+                    <small style="color: rgba(255,255,255,0.6);">Agrega productos para comenzar a comprar</small>
+                </div>
+            </div>
+
+            <div class="carrito-footer">
+                <div class="carrito-resumen">
+                    <div class="resumen-linea">
+                        <span>Subtotal:</span>
+                        <span id="subtotalAmount">S/. 0.00</span>
+                    </div>
+                    <div class="resumen-linea envio">
+                        <span>Envío:</span>
+                        <span>Gratis</span>
+                    </div>
+                </div>
+                <div class="carrito-total">
+                    <span>Total a pagar:</span>
+                    <span class="total-amount" id="totalAmount">S/. 0.00</span>
+                </div>
+                <button class="btn-checkout" onclick="procesarCompra()">
+                    <i class="fas fa-credit-card"></i>
+                    Procesar Compra
+                </button>
+                <button class="btn-vaciar-carrito" onclick="vaciarCarrito()">
+                    <i class="fas fa-trash-alt"></i>
+                    Vaciar Carrito
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Deseos -->
+    <div class="modal" id="modalDeseos">
+        <div class="modal-content modal-deseos">
+            <div class="modal-header">
+                <h3><i class="fas fa-heart"></i> Mi Lista de Deseos</h3>
+                <button class="modal-close" onclick="cerrarDeseos()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="deseos-body" id="deseosBody">
+                <div class="deseos-vacio">
+                    <i class="fas fa-heart"></i>
+                    <p>No tienes productos en tu lista de deseos</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detalles Producto -->
+    <div class="modal" id="modalDetalles">
+        <div class="modal-content modal-detalles-producto">
+            <div class="modal-header">
+                <h3 id="detallesNombre">Producto</h3>
+                <button class="modal-close" onclick="cerrarDetalles()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="detalles-body">
+                <div class="detalles-imagen">
+                    <img id="detallesImagen" src="" alt="">
+                </div>
+                <div class="detalles-info">
+                    <span class="detalles-categoria" id="detallesCategoria"></span>
+                    <p class="detalles-descripcion" id="detallesDescripcion"></p>
+                    <div class="detalles-precio-stock">
+                        <div class="precio-grande" id="detallesPrecio">S/. 0.00</div>
+                        <div class="stock-info">
+                            <i class="fas fa-cubes"></i>
+                            <span id="detallesStock">0 disponibles</span>
+                        </div>
+                    </div>
+                    <div class="cantidad-selector">
+                        <label>Cantidad:</label>
+                        <div class="cantidad-controls">
+                            <button onclick="cambiarCantidad(-1)"><i class="fas fa-minus"></i></button>
+                            <input type="number" id="cantidadProducto" value="1" min="1">
+                            <button onclick="cambiarCantidad(1)"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                    <div class="detalles-actions">
+                        <button class="btn-add-cart" onclick="agregarAlCarritoDesdeDetalles()">
+                            <i class="fas fa-cart-plus"></i>
+                            Agregar al Carrito
+                        </button>
+                        <button class="btn-add-deseos" onclick="agregarADeseosDesdeDetalles()">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">Operación exitosa</span>
+    </div>
+
+</body>
+</html>

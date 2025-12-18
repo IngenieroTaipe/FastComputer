@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo - FastComputer</title>
+    <script src="./js/catalogoCliente.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/catalogoCliente.css">
+</head>
+<body>
+    <div class="catalogo-container">
+        <!-- Header -->
+        <header class="catalogo-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <a href="index.html" style="text-decoration: none; color: white"><h2>FAST COMPUTER</h2></a>
+                </div>
+
+                <nav class="main-nav">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        Inicio
+                    </a>
+                    <a href="catalogo.html" class="nav-link active">
+                        <i class="fas fa-laptop"></i>
+                        Catálogo
+                    </a>
+                    <a href="perfil.html" class="nav-link">
+                        <i class="fas fa-user"></i>
+                        Perfil
+                    </a>
+                </nav>
+
+                <button class="btn-add-product" id="btnAddProduct">
+                    <i class="fas fa-plus"></i>
+                    Agregar Producto
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="catalogo-main">
+            <!-- Stats Bar -->
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalProducts">0</h3>
+                        <p>Productos Totales</p>
+                    </div>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalCategories">0</h3>
+                        <p>Categorías</p>
+                    </div>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-warehouse"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalStock">0</h3>
+                        <p>Unidades en Stock</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters Section -->
+            <div class="filters-section">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar productos...">
+                </div>
+
+                <div class="filter-group">
+                    <label>
+                        <i class="fas fa-filter"></i>
+                        Categoría:
+                    </label>
+                    <select id="categoryFilter">
+                        <option value="todas">Todas</option>
+                        <option value="Laptops">Laptops</option>
+                        <option value="Desktops">Desktops</option>
+                        <option value="Accesorios">Accesorios</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>
+                        <i class="fas fa-dollar-sign"></i>
+                        Precio:
+                    </label>
+                    <select id="priceFilter">
+                        <option value="todos">Todos</option>
+                        <option value="0-1000">Menos de S/1000</option>
+                        <option value="1000-3000">S/1000 - S/3000</option>
+                        <option value="3000-5000">S/3000 - S/5000</option>
+                        <option value="5000+">Más de S/5000</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>
+                        <i class="fas fa-sort"></i>
+                        Ordenar:
+                    </label>
+                    <select id="sortFilter">
+                        <option value="default">Por defecto</option>
+                        <option value="nombre-asc">Nombre (A-Z)</option>
+                        <option value="nombre-desc">Nombre (Z-A)</option>
+                        <option value="precio-asc">Precio (Menor)</option>
+                        <option value="precio-desc">Precio (Mayor)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="productsGrid">
+                <!-- Los productos se cargarán dinámicamente aquí -->
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination">
+                <!-- La paginación se cargará dinámicamente aquí -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <script src="catalogoScript.js"></script>
+</body>
+</html>

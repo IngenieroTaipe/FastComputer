@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Business Admin</title>
+    <link rel="stylesheet" href="./css/dashboard.css">
+    <script src="./js/dashboard.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-chart-line"></i>
+                <h2>FAST COMPUTER</h2>
+                <span class="admin-badge">Admin</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="overview">
+                    <i class="fas fa-home"></i>
+                    <span>Resumen</span>
+                </a>
+                <a href="catalogo.html" class="nav-item">
+                    <i class="fas fa-box"></i>
+                    <span>Productos</span>
+                </a>
+                <a href="#" class="nav-item" data-section="pedidos">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>Pedidos</span>
+                </a>
+                <a href="#" class="nav-item" data-section="ventas">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Ventas</span>
+                </a>
+                <a href="#" class="nav-item" data-section="clientes">
+                    <i class="fas fa-users"></i>
+                    <span>Clientes</span>
+                </a>
+                <a href="perfil.html" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    <span>Perfil</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="cerrarSesion()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Cerrar Sesión</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <h1 id="pageTitle">Resumen General</h1>
+                    <p id="pageSubtitle">Vista general de tu negocio</p>
+                </div>
+                <div class="header-right">
+                    <button class="refresh-btn" onclick="cargarDatos()">
+                        <i class="fas fa-sync-alt"></i>
+                        Actualizar
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content Sections -->
+            <div class="dashboard-content">
+                <!-- Section: Overview -->
+                <section class="content-section active" id="section-overview">
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card ventas">
+                            <div class="stat-icon">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-label">Ventas Totales</span>
+                                <span class="stat-value" id="totalVentas">S/. 0.00</span>
+                                <span class="stat-change positive" id="ventasMes">+0% este mes</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card pedidos">
+                            <div class="stat-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-label">Total Pedidos</span>
+                                <span class="stat-value" id="totalPedidos">0</span>
+                                <span class="stat-change" id="pedidosMes">0 este mes</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card productos">
+                            <div class="stat-icon">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-label">Productos</span>
+                                <span class="stat-value" id="totalProductos">0</span>
+                                <span class="stat-change warning" id="stockBajo">0 con stock bajo</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card clientes">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-label">Clientes</span>
+                                <span class="stat-value" id="totalClientes">0</span>
+                                <span class="stat-change">Registrados</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row -->
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3><i class="fas fa-chart-line"></i> Ventas Mensuales</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="ventasMensualesChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3><i class="fas fa-chart-pie"></i> Ventas por Categoría</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="categoriesChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tables Row -->
+                    <div class="tables-grid">
+                        <div class="table-card">
+                            <div class="table-header">
+                                <h3><i class="fas fa-fire"></i> Productos Más Vendidos</h3>
+                            </div>
+                            <div class="table-container" id="productosMasVendidos">
+                                <div class="loading">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                    <p>Cargando...</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="table-card">
+                            <div class="table-header">
+                                <h3><i class="fas fa-clock"></i> Pedidos Recientes</h3>
+                            </div>
+                            <div class="table-container" id="pedidosRecientes">
+                                <div class="loading">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                    <p>Cargando...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section: Pedidos (placeholder) -->
+                <section class="content-section" id="section-pedidos">
+                    <div class="coming-soon">
+                        <i class="fas fa-tools"></i>
+                        <h2>Sección en Desarrollo</h2>
+                        <p>La gestión completa de pedidos estará disponible pronto</p>
+                    </div>
+                </section>
+
+                <!-- Section: Ventas (placeholder) -->
+                <section class="content-section" id="section-ventas">
+                    <div class="coming-soon">
+                        <i class="fas fa-tools"></i>
+                        <h2>Sección en Desarrollo</h2>
+                        <p>Análisis detallado de ventas estará disponible pronto</p>
+                    </div>
+                </section>
+
+                <!-- Section: Clientes (placeholder) -->
+                <section class="content-section" id="section-clientes">
+                    <div class="coming-soon">
+                        <i class="fas fa-tools"></i>
+                        <h2>Sección en Desarrollo</h2>
+                        <p>Gestión de clientes estará disponible pronto</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>

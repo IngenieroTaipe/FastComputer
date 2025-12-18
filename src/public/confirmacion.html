@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedido Confirmado - Business Shop</title>
+    <link rel="stylesheet" href="./css/confirmacion.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="confirmacion-container">
+        <div class="confirmacion-content">
+            <!-- Success Icon -->
+            <div class="success-icon">
+                <div class="checkmark-circle">
+                    <i class="fas fa-check"></i>
+                </div>
+            </div>
+
+            <!-- Success Message -->
+            <h1 class="success-title">¡Pedido Realizado con Éxito!</h1>
+            <p class="success-subtitle">Gracias por tu compra. Tu pedido ha sido procesado correctamente.</p>
+
+            <!-- Pedido Info -->
+            <div class="pedido-info" id="pedidoInfo">
+                <div class="info-item">
+                    <span class="info-label">Número de Pedido:</span>
+                    <span class="info-value pedido-numero" id="pedidoNumero">Cargando...</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Fecha:</span>
+                    <span class="info-value" id="pedidoFecha">Cargando...</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Total Pagado:</span>
+                    <span class="info-value total" id="pedidoTotal">S/. 0.00</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Estado:</span>
+                    <span class="estado-badge procesando">
+                        <i class="fas fa-clock"></i>
+                        Procesando
+                    </span>
+                </div>
+            </div>
+
+            <!-- Detalles del Pedido -->
+            <div class="pedido-detalles">
+                <h3><i class="fas fa-box"></i> Productos de tu Pedido</h3>
+                <div class="productos-lista" id="productosLista">
+                    <div class="loading">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Cargando...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Información de Envío -->
+            <div class="envio-info">
+                <h3><i class="fas fa-shipping-fast"></i> Información de Envío</h3>
+                <div class="envio-detalles" id="envioDetalles">
+                    <div class="loading">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Cargando...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="pedido-timeline">
+                <h3><i class="fas fa-route"></i> Seguimiento de tu Pedido</h3>
+                <div class="timeline">
+                    <div class="timeline-item active">
+                        <div class="timeline-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>Pedido Recibido</h4>
+                            <p>Tu pedido ha sido confirmado</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>En Preparación</h4>
+                            <p>Estamos preparando tu pedido</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>En Camino</h4>
+                            <p>Tu pedido está en camino</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>Entregado</h4>
+                            <p>Tu pedido ha sido entregado</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Información Adicional -->
+            <div class="info-adicional">
+                <div class="info-card">
+                    <i class="fas fa-envelope"></i>
+                    <h4>Confirmación por Email</h4>
+                    <p>Te hemos enviado un email con los detalles de tu pedido.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-headset"></i>
+                    <h4>¿Necesitas Ayuda?</h4>
+                    <p>Contáctanos al +51 987 654 321</p>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="confirmacion-actions">
+                <button class="btn-primary" onclick="window.location.href='tienda.html'">
+                    <i class="fas fa-shopping-bag"></i>
+                    Seguir Comprando
+                </button>
+                <button class="btn-secondary" onclick="verMisPedidos()">
+                    <i class="fas fa-list"></i>
+                    Ver Mis Pedidos
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let pedidoId = null;
+        SERVER_URL = 'http://localhost:3000';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            pedidoId = urlParams.get('pedido');
+
+            if (!pedidoId) {
+                alert('No se encontró el pedido');
+                window.location.href = 'tienda.html';
+                return;
+            }
+
+            cargarPedido();
+        });
+
+        async function cargarPedido() {
+            try {
+                const response = await fetch(`${SERVER_URL}/api/pedidos/${pedidoId}`);
+                const data = await response.json();
+
+                if (data.success) {
+                    mostrarPedido(data.pedido, data.detalles);
+                } else {
+                    alert('Error al cargar el pedido');
+                    window.location.href = 'tienda.html';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error al cargar el pedido');
+            }
+        }
+
+        function mostrarPedido(pedido, detalles) {
+            // Número y fecha
+            document.getElementById('pedidoNumero').textContent = `#${pedido.id_pedido.toString().padStart(6, '0')}`;
+            document.getElementById('pedidoFecha').textContent = formatearFecha(pedido.fecha_pedido);
+            document.getElementById('pedidoTotal').textContent = `S/. ${parseFloat(pedido.total_pedido).toFixed(2)}`;
+
+            // Productos
+            const productosLista = document.getElementById('productosLista');
+            productosLista.innerHTML = detalles.map(item => `
+                <div class="producto-item">
+                    <div class="producto-img">
+                        ${item.imagen_producto ? 
+                            `<img src="${item.imagen_producto}" alt="${item.nombre_producto}">` :
+                            '<i class="fas fa-image"></i>'
+                        }
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-nombre">${item.nombre_producto}</div>
+                        <div class="producto-detalles">
+                            <span>Cantidad: ${item.cantidad}</span>
+                            <span>S/. ${parseFloat(item.precio_unitario).toFixed(2)} c/u</span>
+                        </div>
+                    </div>
+                    <div class="producto-subtotal">
+                        S/. ${parseFloat(item.subtotal).toFixed(2)}
+                    </div>
+                </div>
+            `).join('');
+
+            // Información de envío
+            const envioDetalles = document.getElementById('envioDetalles');
+            envioDetalles.innerHTML = `
+                <div class="envio-item">
+                    <i class="fas fa-user"></i>
+                    <div>
+                        <strong>Nombre:</strong>
+                        <span>${pedido.nombre_completo}</span>
+                    </div>
+                </div>
+                <div class="envio-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <strong>Teléfono:</strong>
+                        <span>${pedido.telefono}</span>
+                    </div>
+                </div>
+                <div class="envio-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Dirección:</strong>
+                        <span>${pedido.direccion}, ${pedido.ciudad}</span>
+                        ${pedido.referencia ? `<small>${pedido.referencia}</small>` : ''}
+                    </div>
+                </div>
+                <div class="envio-item">
+                    <i class="fas fa-credit-card"></i>
+                    <div>
+                        <strong>Método de Pago:</strong>
+                        <span>${pedido.metodo_pago}</span>
+                        ${pedido.numero_operacion ? `<small>Op. ${pedido.numero_operacion}</small>` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function formatearFecha(fechaStr) {
+            const fecha = new Date(fechaStr);
+            return fecha.toLocaleDateString('es-PE', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function verMisPedidos() {
+            // Redirigir a página de pedidos (crear después)
+            window.location.href = 'pedidos.html';
+        }
+    </script>
+</body>
+</html>

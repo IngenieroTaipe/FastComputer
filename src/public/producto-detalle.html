@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Producto - Business Shop</title>
+    <link rel="stylesheet" href="./css/productoDetalle.css">
+    <script type="module" src="./js/productoDetalle.js" defer></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="detalle-container">
+        <!-- Header -->
+        <header class="detalle-header">
+            <div class="header-content">
+                <div class="logo" onclick="window.location.href='tienda.html'">
+                    <i class="fas fa-chart-line"></i>
+                    <h2>FAST COMPUTER</h2>
+                </div>
+                
+                <div class="header-actions">
+                    <button class="btn-back" onclick="window.history.back()">
+                        <i class="fas fa-arrow-left"></i>
+                        Volver
+                    </button>
+                    <button class="header-btn" onclick="window.location.href='tienda.html#deseos'">
+                        <i class="fas fa-heart"></i>
+                        <span class="badge" id="deseosCount">0</span>
+                    </button>
+                    <button class="header-btn" onclick="window.location.href='tienda.html#carrito'">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge" id="carritoCount">0</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="detalle-main">
+            <!-- Loading State -->
+            <div class="loading-state" id="loadingState">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Cargando producto...</p>
+            </div>
+
+            <!-- Product Detail -->
+            <div class="producto-detalle" id="productoDetalle" style="display: none;">
+                <!-- Breadcrumb -->
+                <nav class="breadcrumb">
+                    <a href="tienda.html"><i class="fas fa-home"></i> Inicio</a>
+                    <span><i class="fas fa-chevron-right"></i></span>
+                    <a href="tienda.html" id="breadcrumbCategoria">Categoría</a>
+                    <span><i class="fas fa-chevron-right"></i></span>
+                    <span id="breadcrumbProducto">Producto</span>
+                </nav>
+
+                <!-- Product Info -->
+                <div class="producto-grid">
+                    <!-- Left: Images -->
+                    <div class="producto-imagenes">
+                        <div class="imagen-principal">
+                            <button class="btn-deseo-floating" id="btnDeseoFloating">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <img id="imagenPrincipal" src="" alt="Producto">
+                        </div>
+                        <div class="imagenes-thumbnails">
+                            <!-- Aquí se pueden agregar más imágenes en el futuro -->
+                        </div>
+                    </div>
+
+                    <!-- Right: Info -->
+                    <div class="producto-info-principal">
+                        <span class="producto-categoria" id="productoCategoria">Categoría</span>
+                        <h1 class="producto-titulo" id="productoTitulo">Nombre del Producto</h1>
+                        
+                        <div class="producto-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span>(4.5/5) - 127 reseñas</span>
+                        </div>
+
+                        <div class="producto-precio-section">
+                            <div class="precio-actual" id="precioActual">S/. 0.00</div>
+                            <div class="precio-info">
+                                <span class="codigo-producto">Código: <strong id="codigoProducto">-</strong></span>
+                            </div>
+                        </div>
+
+                        <div class="stock-section">
+                            <div class="stock-info" id="stockInfo">
+                                <i class="fas fa-check-circle"></i>
+                                <span><strong id="stockCantidad">0</strong> unidades disponibles</span>
+                            </div>
+                        </div>
+
+                        <div class="descripcion-corta">
+                            <h3><i class="fas fa-info-circle"></i> Descripción</h3>
+                            <p id="productoDescripcion">Cargando descripción...</p>
+                        </div>
+
+                        <!-- Selector de Cantidad -->
+                        <div class="cantidad-section">
+                            <label>Cantidad:</label>
+                            <div class="cantidad-selector">
+                                <button onclick="cambiarCantidad(-1)">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <input type="number" id="cantidadInput" value="1" min="1" readonly>
+                                <button onclick="cambiarCantidad(1)">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                            <span class="cantidad-disponible">Máximo: <strong id="maxCantidad">0</strong></span>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="action-buttons">
+                            <button class="btn-add-cart" onclick="agregarAlCarrito()">
+                                <i class="fas fa-shopping-cart"></i>
+                                Agregar al Carrito
+                            </button>
+                            <button class="btn-buy-now" onclick="comprarAhora()">
+                                <i class="fas fa-bolt"></i>
+                                Comprar Ahora
+                            </button>
+                        </div>
+
+                        <!-- Features -->
+                        <div class="producto-features">
+                            <div class="feature-item">
+                                <i class="fas fa-truck"></i>
+                                <div>
+                                    <strong>Envío Gratis</strong>
+                                    <span>En compras mayores a S/. 100</span>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <div>
+                                    <strong>Garantía</strong>
+                                    <span>30 días de garantía</span>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-undo"></i>
+                                <div>
+                                    <strong>Devoluciones</strong>
+                                    <span>Devolución gratuita</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabs Section -->
+                <div class="producto-tabs">
+                    <div class="tabs-header">
+                        <button class="tab-btn active" data-tab="descripcion">
+                            <i class="fas fa-align-left"></i>
+                            Descripción Completa
+                        </button>
+                        <button class="tab-btn" data-tab="especificaciones">
+                            <i class="fas fa-list"></i>
+                            Especificaciones
+                        </button>
+                        <button class="tab-btn" data-tab="resenas">
+                            <i class="fas fa-star"></i>
+                            Reseñas (127)
+                        </button>
+                    </div>
+
+                    <div class="tabs-content">
+                        <!-- Tab: Descripción -->
+                        <div class="tab-content active" id="tab-descripcion">
+                            <div class="tab-inner">
+                                <h3>Descripción del Producto</h3>
+                                <p id="descripcionCompleta">Cargando descripción completa...</p>
+                            </div>
+                        </div>
+
+                        <!-- Tab: Especificaciones -->
+                        <div class="tab-content" id="tab-especificaciones">
+                            <div class="tab-inner">
+                                <h3>Especificaciones Técnicas</h3>
+                                <table class="especificaciones-table">
+                                    <tr>
+                                        <td><strong>SKU</strong></td>
+                                        <td id="especSku">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Categoría</strong></td>
+                                        <td id="especCategoria">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Stock</strong></td>
+                                        <td id="especStock">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Peso</strong></td>
+                                        <td>No especificado</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Dimensiones</strong></td>
+                                        <td>No especificado</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Tab: Reseñas -->
+                        <div class="tab-content" id="tab-resenas">
+                            <div class="tab-inner">
+                                <h3>Reseñas de Clientes</h3>
+                                <div class="resenas-resumen">
+                                    <div class="rating-grande">
+                                        <div class="numero">4.5</div>
+                                        <div class="stars">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star-half-alt"></i>
+                                        </div>
+                                        <div class="total">127 reseñas</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="resenas-lista">
+                                    <div class="resena-item">
+                                        <div class="resena-header">
+                                            <div class="resena-autor">
+                                                <i class="fas fa-user-circle"></i>
+                                                <strong>Juan Pérez</strong>
+                                            </div>
+                                            <div class="resena-stars">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </div>
+                                        </div>
+                                        <p class="resena-texto">Excelente producto, muy buena calidad y llegó rápido. Lo recomiendo totalmente.</p>
+                                        <span class="resena-fecha">Hace 2 días</span>
+                                    </div>
+
+                                    <div class="resena-item">
+                                        <div class="resena-header">
+                                            <div class="resena-autor">
+                                                <i class="fas fa-user-circle"></i>
+                                                <strong>María García</strong>
+                                            </div>
+                                            <div class="resena-stars">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="far fa-star"></i>
+                                            </div>
+                                        </div>
+                                        <p class="resena-texto">Muy buen producto, aunque esperaba un poco más por el precio.</p>
+                                        <span class="resena-fecha">Hace 1 semana</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Productos Relacionados -->
+                <section class="productos-relacionados">
+                    <h2><i class="fas fa-shopping-bag"></i> Productos Relacionados</h2>
+                    <div class="productos-grid-relacionados" id="productosRelacionados">
+                        <div class="loading">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>Cargando productos relacionados...</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">Operación exitosa</span>
+    </div>
+
+
+</body>
+</html>
